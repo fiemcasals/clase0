@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despliegue y Arquitectura: Django + Docker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Controles -->
+        <div class="controls">
+            <button id="prevBtn" class="glass-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <button id="nextBtn" class="glass-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+
+        <!-- Diapositivas -->
+        <div class="slides-wrapper">
+            
+            <!-- Slide 1 -->
+            <section class="slide active">
+                <div class="glass-card hero-card">
+                    <div class="badge">Curso Práctico</div>
+                    <h1 class="gradient-text">Delicias App</h1>
+                    <h2>De cero a producción con Django y Docker</h2>
+                    <p class="subtitle">Aprende a crear una aplicación web funcional sin dolores de cabeza por instalaciones locales.</p>
+                    <div class="hero-icons">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain.svg" alt="Docker" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Instalacion Git -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 1: Instalación de Git</h2>
+                    <p>Antes de usar comandos, necesitamos tener el programa instalado en nuestra computadora.</p>
+                    <div class="grid-layout" style="margin-top: 2rem;">
+                        <div class="concept-card">
+                            <h3>🪟 Windows</h3>
+                            <p>Descarga el instalador desde <a href="https://git-scm.com/download/win" target="_blank" style="color:var(--primary-light)">git-scm.com</a> y sigue el asistente dejando las opciones por defecto.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>🍏 macOS</h3>
+                            <p>Abre la terminal y escribe:<br><br><code style="background:rgba(0,0,0,0.3); padding:4px 8px; border-radius:4px;">xcode-select --install</code></p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>🐧 Linux (Debian/Ubuntu)</h3>
+                            <p>Abre la terminal y escribe:<br><br><code style="background:rgba(0,0,0,0.3); padding:4px 8px; border-radius:4px;">sudo apt install git</code></p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>✅ Verificación</h3>
+                            <p>Para comprobar que se instaló bien, abre tu terminal y ejecuta:<br><br><code style="background:rgba(0,0,0,0.3); padding:4px 8px; border-radius:4px;">git --version</code></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Conceptos Git -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 1: Control de Versiones con Git</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <p>Git es un sistema que nos permite tener un "historial" de nuestro código. Evita el famoso síndrome del archivo <em>"final_final_ahora_si.py"</em>.</p>
+                            <ul>
+                                <li><strong>Local:</strong> Guardas el historial en tu computadora.</li>
+                                <li><strong>Remoto:</strong> Subes el código a <strong>GitHub</strong> para compartirlo.</li>
+                            </ul>
+                            <div class="terminal-box">
+                                <div class="terminal-header">
+                                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                                </div>
+                                <pre><code>git clone &lt;url&gt; # Descargar
+git add .       # Preparar cambios
+git commit -m "Mensaje" # Guardar
+git push        # Subir a la nube</code></pre>
+                            </div>
+                        </div>
+                        <div class="visual-content pulse-anim">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="large-icon" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Instalación Docker -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 2: Instalación de Docker</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <p>Docker es el motor que hará funcionar nuestra app sin tocar tu sistema operativo local.</p>
+                            <ul>
+                                <li style="margin-bottom: 10px;"><strong>Windows / Mac:</strong> Descarga e instala <b>Docker Desktop</b> desde la página oficial. Sigue las instrucciones del instalador.</li>
+                                <li style="margin-bottom: 10px;"><strong>Linux (Ubuntu/Debian):</strong> Abre la terminal y ejecuta este comando:<br><code style="background:rgba(0,0,0,0.3); padding:4px 8px; border-radius:4px; display:inline-block; margin-top:5px;">sudo apt install docker.io docker-compose</code></li>
+                            </ul>
+                            <div class="info-badge" style="margin-top:20px;">
+                                <p class="small-text">💡 <b>Importante:</b> Una vez instalado Docker Desktop (Windows/Mac), asegúrate de abrir el programa para que el "motor" arranque en segundo plano antes de escribir cualquier comando en la consola.</p>
+                            </div>
+                        </div>
+                        <div class="visual-content float-anim">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="large-icon" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Conceptos Docker -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 2: La Magia de Docker</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <p>Instalar Python, bases de datos y librerías en diferentes sistemas operativos (Windows, Mac, Linux) es un dolor de cabeza.</p>
+                            <p><strong>Docker</strong> crea una "computadora virtualizada" (contenedor) donde la app corre exactamente igual para todos.</p>
+                            <div class="highlight-box">
+                                <h3>Archivos Clave:</h3>
+                                <ul>
+                                    <li><strong>Dockerfile:</strong> Este archivo contiene las instrucciones para crear la imagen.</li>
+                                    <li><strong>docker-compose.yml:</strong> Este archivo contiene las instrucciones para crear el contenedor.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="visual-content float-anim">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="large-icon" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Código Docker y Django -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 2.1: Los archivos mágicos (Y Django)</h2>
+                    <p>¿Cómo instalamos Django? <strong>¡No lo hacemos en nuestra PC!</strong> Docker lo instala <i>por dentro</i> gracias a <code>requirements.txt</code>.</p>
+                    
+                    <div class="grid-layout">
+                        <div class="concept-card" style="padding: 1rem;">
+                            <h3 style="font-size:1.2rem;">📝 requirements.txt</h3>
+                            <p style="font-size:0.9rem;">Lista las librerías de Python. Docker las lee y las instala adentro de la imagen.</p>
+                            <div class="code-container small" style="margin: 0.5rem 0;">
+                                <pre><code class="language-text">django>=5.0
+psycopg2-binary>=2.9</code></pre>
+                            </div>
+                        </div>
+                        <div class="concept-card" style="padding: 1rem;">
+                            <h3 style="font-size:1.2rem;">🐳 Dockerfile</h3>
+                            <p style="font-size:0.9rem;">Crea la "computadora base" con Python e instala los requerimientos.</p>
+                            <div class="code-container small" style="margin: 0.5rem 0;">
+                                <pre><code class="language-dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card" style="margin-top: 1rem; padding: 1rem;">
+                        <h3 style="font-size:1.2rem;">🐙 docker-compose.yml</h3>
+                        <p style="font-size:0.9rem;">Levanta y conecta nuestra web con la base de datos PostgreSQL.</p>
+                        <div class="code-container small" style="margin: 0.5rem 0;">
+                            <pre><code class="language-yaml">services:
+  db:
+    image: postgres:15-alpine
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8001:8000"</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Start Project -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 3: Creando el Proyecto</h2>
+                    <p>En lugar de instalar cosas en tu PC, le pedimos a Docker que cree la app por nosotros:</p>
+                    
+                    <div class="code-container">
+                        <pre><code class="language-bash"># 1. Creamos el proyecto principal "estancias_apps"
+docker-compose run --rm web django-admin startproject estancias_apps .
+
+# 2. Creamos nuestra aplicación interna "comidas"
+docker-compose run --rm web python manage.py startapp comidas</code></pre>
+                    </div>
+                    <div class="info-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        ¡Listo! Aparecerá una carpeta con todo listo para programar, sin haber tocado tu Windows/Mac.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5 -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 4: Anatomía de Django</h2>
+                    <div class="grid-layout">
+                        <div class="concept-card">
+                            <h3>⚙️ settings.py</h3>
+                            <p>El <strong>cerebro</strong>. Aquí conectamos la base de datos y registramos nuestras apps.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>🗺️ urls.py</h3>
+                            <p>El <strong>mapa</strong>. Define a dónde vas cuando entras a <code>/login</code> o <code>/platos</code>.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>🗄️ models.py</h3>
+                            <p>El <strong>arquitecto</strong>. Crea las tablas de la base de datos escribiendo código Python.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>🤵 views.py</h3>
+                            <p>El <strong>mozo</strong>. Recibe tu pedido (URL), busca la info en la BD y te entrega el HTML.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6 -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 5: Nuestra Base de Datos (Models)</h2>
+                    <p>La lógica es simple: vender y ver Platos. Así definimos un Plato en Python:</p>
+                    <div class="code-container">
+                        <pre><code class="language-python">from django.db import models
+from django.contrib.auth.models import User
+
+class Plato(models.Model):
+    nombre = models.CharField(max_length=200)
+    descripcion = models.TextField()
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+    zona_retiro = models.CharField(max_length=200)
+    tiene_delivery = models.BooleanField(default=False)
+    vendedor = models.ForeignKey(User, on_delete=models.CASCADE)</code></pre>
+                    <div class="info-badge">
+                        <p class="small-text"><b>3. Aplicar los cambios a la Base de Datos:</b> Siempre que cambiemos algo en <code>models.py</code>, debemos decirle a Django que actualice las tablas reales. Ejecutamos:</p>
+                    </div>
+                    <div class="code-container small">
+                        <pre><code class="language-bash">docker-compose run --rm web python manage.py makemigrations
+docker-compose run --rm web python manage.py migrate</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7 -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 6: Sistema de Usuarios y Vistas</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <h3>1. Login Automático</h3>
+                            <p>Gracias a que <code>django.contrib.auth</code> ya viene en <b>INSTALLED_APPS</b>, solo agregamos <code>include('django.contrib.auth.urls')</code> al mapa de rutas.</p>
+                            
+                            <h3>2. Registro de Nuevos Usuarios</h3>
+                            <p>Usamos el <code>UserCreationForm</code> nativo de Django en una nueva vista para dar de alta usuarios con validación automática y contraseñas encriptadas.</p>
+                            
+                            <h3>3. Nuestra Vista Principal (views.py)</h3>
+                            <div class="code-container small">
+                                <pre><code class="language-python">def lista_platos(request):
+    platos = Plato.objects.all()
+    return render(request, 'lista.html', {'platos': platos})</code></pre>
+                            </div>
+                        </div>
+                        <div class="visual-content logic-anim">
+                            <div class="logic-flow">
+                                <div class="node">Usuario</div>
+                                <div class="arrow">↓ (Pide URL)</div>
+                                <div class="node active">urls.py</div>
+                                <div class="arrow">↓ (Llama a)</div>
+                                <div class="node">views.py</div>
+                                <div class="arrow">↓ (Consulta)</div>
+                                <div class="node">Base de Datos</div>
+                                <div class="arrow">↓ (Renderiza con datos)</div>
+                                <div class="node">Plantilla HTML (UI)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8 -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 7: Dando vida al Front-End (Estilos CSS)</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <p>¡Nadie quiere una app aburrida! Integramos directamente en nuestros templates HTML (<code>login.html</code> y <code>lista_platos.html</code>) una capa de estilos <strong>moderna y atractiva</strong>.</p>
+                            <ul>
+                                <li>✨ <strong>CSS Grid:</strong> Los platos se organizan como tarjetas dinámicas que se adaptan a la pantalla.</li>
+                                <li>🎨 <strong>Sombras y Gradientes:</strong> Profundidad y elegancia en la pantalla de inicio de sesión.</li>
+                                <li>📱 <strong>Etiquetas Visuales:</strong> "Badges" de colores (ej. <i>Con Delivery</i>) usando condicionales de Django.</li>
+                            </ul>
+                        </div>
+                        <div class="visual-content">
+                            <div class="code-container small" style="width: 100%;">
+                                <pre><code class="language-html">&lt;style&gt;
+    /* CSS Grid Dinámico */
+    .grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+        gap: 20px; 
+    }
+    
+    /* Efecto Tarjeta (Sombras) */
+    .card { 
+        background: white; 
+        border-radius: 16px; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    }
+&lt;/style&gt;
+
+&lt;!-- Lógica del Badge con Django --&gt;
+{% if plato.tiene_delivery %}
+    &lt;span class="badge"&gt;🛵 Con Delivery&lt;/span&gt;
+{% endif %}
+
+&lt;!-- Botones Exclusivos del Creador --&gt;
+{% if request.user == plato.vendedor %}
+    &lt;div class="actions"&gt;
+        &lt;a class="btn"&gt;✏️ Editar&lt;/a&gt;
+        &lt;a class="btn"&gt;🗑️ Eliminar&lt;/a&gt;
+    &lt;/div&gt;
+{% endif %}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Archivos Estáticos -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso 8: Organización Profesional (Archivos Estáticos)</h2>
+                    <div class="split-layout">
+                        <div class="text-content">
+                            <p>Tener el CSS y JS dentro del HTML es útil al principio, pero no escala bien. <strong>Django usa Archivos Estáticos</strong> para separarlos en su propia carpeta: <code>static/comidas/</code>.</p>
+                            <ul>
+                                <li>📁 <strong>style.css:</strong> Todos los colores, grillas y tipografías se unificaron aquí.</li>
+                                <li>⚙️ <strong>main.js:</strong> Lógica interactiva (como preguntar "¿Seguro que deseas eliminar?").</li>
+                                <li>🔗 <strong>{% load static %}:</strong> Etiqueta mágica de Django que conecta estos archivos externos con nuestro HTML.</li>
+                            </ul>
+                        </div>
+                        <div class="visual-content">
+                            <div class="code-container small" style="width: 100%;">
+                                <pre><code class="language-html">&lt;!-- 1. Le decimos a Django que cargue la funcionalidad estática --&gt;
+{% load static %}
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;!-- 2. Vinculamos el CSS externo --&gt;
+    &lt;link rel="stylesheet" href="{% static 'comidas/css/style.css' %}"&gt;
+    
+    &lt;!-- 3. Vinculamos el JS externo --&gt;
+    &lt;script src="{% static 'comidas/js/main.js' %}"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Slide 10: Levantar App -->
+            <section class="slide">
+                <div class="glass-card">
+                    <h2 class="gradient-text">Paso Final: ¡Levantando la Aplicación!</h2>
+                    <p>Ya tenemos el código escrito, ahora necesitamos "encender" los motores. Abre tu terminal en la carpeta del proyecto y ejecuta:</p>
+                    
+                    <div class="grid-layout" style="grid-template-columns: 1fr; gap: 15px;">
+                        <div class="concept-card" style="text-align: left; padding: 15px;">
+                            <h3 style="margin-top: 0; font-size: 1.1rem;">1. Construir y Arrancar 🚀</h3>
+                            <p style="margin-bottom: 5px; font-size: 0.9rem;">Este comando lee el <code>docker-compose.yml</code>, descarga todo y prende el servidor web y la base de datos.</p>
+                            <pre style="margin:0;"><code class="language-bash">docker-compose up --build -d</code></pre>
+                        </div>
+                        
+                        <div class="concept-card" style="text-align: left; padding: 15px;">
+                            <h3 style="margin-top: 0; font-size: 1.1rem;">2. Crear el Usuario Administrador 👑</h3>
+                            <p style="margin-bottom: 5px; font-size: 0.9rem;">Necesitarás una cuenta maestra para entrar al panel de control y cargar los primeros platos.</p>
+                            <pre style="margin:0;"><code class="language-bash">docker-compose run --rm web python manage.py createsuperuser</code></pre>
+                        </div>
+                        
+                        <div class="concept-card" style="text-align: left; padding: 15px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <h3 style="margin-top: 0; font-size: 1.1rem; color: #059669;">3. ¡A Disfrutar! 🌐</h3>
+                            <p style="margin-bottom: 0; font-size: 0.9rem;">Abre tu navegador web y entra a: <strong><a href="http://localhost:8001" target="_blank" style="color: #059669;">http://localhost:8001</a></strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Slide 11 -->
+            <section class="slide">
+                <div class="glass-card hero-card centered">
+                    <div class="success-icon">🚀</div>
+                    <h1 class="gradient-text">¡Aplicación Corriendo!</h1>
+                    <p>Hemos verificado los contenedores y el proyecto Django se encuentra en ejecución en tu entorno de prueba.</p>
+                    <a href="http://localhost:8001" target="_blank" class="primary-btn">Abrir Aplicación de Prueba (Puerto 8001)</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
